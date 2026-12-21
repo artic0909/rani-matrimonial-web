@@ -20,6 +20,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Main Modules: Candidates, Transactions, EP & GP Partners, Blue Ticks
         Route::get('/candidates', [AdminController::class, 'candidates'])->name('candidates.index');
         Route::get('/candidates/{id}', [AdminController::class, 'candidateDetails'])->name('candidates.show');
+        Route::get('/candidates/{id}/edit', [AdminController::class, 'editCandidate'])->name('candidates.edit');
+        Route::put('/candidates/{id}', [AdminController::class, 'updateCandidate'])->name('candidates.update');
         Route::post('/candidates/{id}/toggle-status', [AdminController::class, 'toggleCandidateStatus'])->name('candidates.toggle-status');
         Route::delete('/candidates/{id}', [AdminController::class, 'destroyCandidate'])->name('candidates.destroy');
         Route::get('/transactions', [AdminController::class, 'transactions'])->name('transactions.index');

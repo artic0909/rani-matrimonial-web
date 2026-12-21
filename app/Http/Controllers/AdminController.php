@@ -692,6 +692,259 @@ class AdminController extends Controller
     }
 
     /**
+     * Show Edit Candidate Form (All profile details + Aadhaar KYC documents)
+     */
+    public function editCandidate($id)
+    {
+        $candidate = Candidate::with(['photos', 'bluetick', 'blueticks'])->findOrFail($id);
+
+        $religions = \App\Models\Religion::with('communities')->orderBy('name')->get();
+        $countries = \App\Models\Country::with(['states.cities'])->orderBy('name')->get();
+        $maritalStatuses = \App\Models\MaritalStatus::all();
+        $heights = \App\Models\Height::all();
+        $diets = \App\Models\Diet::all();
+        $incomes = \App\Models\Income::all();
+        $workingWiths = \App\Models\WorkingWith::all();
+        $qualifications = \App\Models\Qualification::all();
+        $hobbies = \App\Models\Hobby::all();
+
+        return view('admin.candidate.edit', compact(
+            'candidate',
+            'religions',
+            'countries',
+            'maritalStatuses',
+            'heights',
+            'diets',
+            'incomes',
+            'workingWiths',
+            'qualifications',
+            'hobbies'
+        ));
+    }
+
+    /**
+     * Update Candidate Details & Aadhaar Verification Documents from Admin Panel
+     */
+    public function updateCandidate(Request $request, $id)
+    {
+        $candidate = Candidate::with(['bluetick', 'blueticks'])->findOrFail($id);
+
+        $validated = $request->validate([
+            // Account & Identity
+            'candidate_code' => 'nullable|string|max:50|unique:candidates,candidate_code,' . $candidate->id,
+            'profile_for' => 'nullable|string|max:100',
+            'gender' => 'required|string|in:Male,Female,male,female',
+            'first_name' => 'required|string|max:100',
+            'middle_name' => 'nullable|string|max:100',
+            'last_name' => 'required|string|max:100',
+            'dob' => 'nullable|date',
+            'mobile' => 'required|string|max:30',
+            'email' => 'nullable|email|max:150',
+            'is_active' => 'nullable|boolean',
+            'selfie_verified' => 'nullable|boolean',
+
+            // Basic & Lifestyle
+            'marital_status' => 'nullable|string|max:100',
+            'height' => 'nullable|string|max:50',
+            'diet' => 'nullable|string|max:100',
+            'blood_group' => 'nullable|string|max:20',
+            'health_info' => 'nullable|string|max:255',
+            'disability' => 'nullable|string|max:100',
+            'grew_up_in' => 'nullable|string|max:255',
+            'living_in' => 'nullable|string|max:255',
+            'about_yourself' => 'nullable|string|max:5000',
+            'hobbies_interests' => 'nullable|array',
+            'hobbies_interests.*' => 'nullable|string|max:100',
+
+            // Religion & Astro
+            'religion' => 'nullable|string|max:100',
+            'community' => 'nullable|string|max:100',
+            'sub_community' => 'nullable|string|max:100',
+            'gothra' => 'nullable|string|max:100',
+            'mother_tongue' => 'nullable|string|max:100',
+            'manglik' => 'nullable|string|max:50',
+            'time_of_birth' => 'nullable|string|max:50',
+            'city_of_birth' => 'nullable|string|max:150',
+
+            // Location & Address
+            'country' => 'nullable|string|max:100',
+            'state' => 'nullable|string|max:100',
+            'city' => 'nullable|string|max:100',
+            'police_st' => 'nullable|string|max:150',
+            'pincode' => 'nullable|string|max:30',
+            'zip_code' => 'nullable|string|max:30',
+            'residency_status' => 'nullable|string|max:100',
+            'full_address' => 'nullable|string|max:500',
+
+            // Education & Career
+            'highest_qualification' => 'nullable|string|max:150',
+            'college_name' => 'nullable|string|max:200',
+            'college_address' => 'nullable|string|max:300',
+            'working_with' => 'nullable|string|max:150',
+            'profession' => 'nullable|string|max:150',
+            'designation' => 'nullable|string|max:150',
+            'company_name' => 'nullable|string|max:200',
+            'company_address' => 'nullable|string|max:300',
+            'income_type' => 'nullable|string|max:100',
+            'annual_income' => 'nullable|string|max:100',
+
+            // Family Details
+            'father_profession' => 'nullable|string|max:150',
+            'mother_profession' => 'nullable|string|max:150',
+            'family_type' => 'nullable|string|max:100',
+            'family_financial_status' => 'nullable|string|max:100',
+            'family_location' => 'nullable|string|max:200',
+            'brothers_count' => 'nullable|integer|min:0|max:20',
+            'sisters_count' => 'nullable|integer|min:0|max:20',
+
+            // Partner Preferences
+            'pref_age_min' => 'nullable|integer|min:18|max:80',
+            'pref_age_max' => 'nullable|integer|min:18|max:80',
+            'pref_height_min' => 'nullable|string|max:50',
+            'pref_height_max' => 'nullable|string|max:50',
+            'pref_marital_status' => 'nullable|string|max:100',
+            'pref_religion' => 'nullable|string|max:100',
+            'pref_community' => 'nullable|string|max:100',
+            'pref_mother_tongue' => 'nullable|string|max:100',
+            'pref_country' => 'nullable|string|max:100',
+            'pref_state' => 'nullable|string|max:100',
+            'pref_city' => 'nullable|string|max:100',
+            'pref_education' => 'nullable|string|max:150',
+            'pref_working_with' => 'nullable|string|max:150',
+            'pref_profession' => 'nullable|string|max:150',
+            'pref_annual_income' => 'nullable|string|max:100',
+            'pref_diet' => 'nullable|string|max:100',
+            'pref_profile_managed_by' => 'nullable|string|max:100',
+
+            // Privacy & Contact
+            'contact_display_option' => 'nullable|string|max:255',
+            'photo_privacy' => 'nullable|string|max:255',
+            'album_privacy' => 'nullable|string|max:255',
+
+            // Media & Aadhaar KYC Documents
+            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'aadhar_number' => 'nullable|string|max:20',
+            'aadhar_photo_front' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'aadhar_photo_back' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
+            'bluetick_status' => 'nullable|in:none,0,1,2',
+            'bluetick_admin_notes' => 'nullable|string|max:1000',
+        ]);
+
+        DB::transaction(function () use ($request, $candidate, $validated) {
+            $candidateData = collect($validated)->except([
+                'profile_picture',
+                'aadhar_photo_front',
+                'aadhar_photo_back',
+                'bluetick_status',
+                'bluetick_admin_notes',
+            ])->toArray();
+
+            $candidateData['is_active'] = $request->boolean('is_active');
+            $candidateData['selfie_verified'] = $request->boolean('selfie_verified');
+            $candidateData['hobbies_interests'] = $request->input('hobbies_interests', []);
+
+            if (!empty($candidateData['aadhar_number'])) {
+                $candidateData['aadhar_number'] = preg_replace('/\s+/', '', $candidateData['aadhar_number']);
+            }
+
+            if (!empty($candidateData['candidate_code'])) {
+                $candidateData['profile_id'] = $candidateData['candidate_code'];
+            }
+
+            // Handle Profile Picture Upload
+            if ($request->hasFile('profile_picture')) {
+                $file = $request->file('profile_picture');
+                $filename = uniqid('profile_') . '.' . $file->getClientOriginalExtension();
+                $path = $file->storeAs('profiles', $filename, 'public');
+
+                if ($candidate->profile_picture && $candidate->profile_picture !== $path && Storage::disk('public')->exists($candidate->profile_picture)) {
+                    Storage::disk('public')->delete($candidate->profile_picture);
+                }
+
+                $candidateData['profile_picture'] = $path;
+
+                \App\Models\CandidatePhoto::where('candidate_id', $candidate->id)->update(['is_profile_picture' => false]);
+                \App\Models\CandidatePhoto::create([
+                    'candidate_id' => $candidate->id,
+                    'photo_path' => $path,
+                    'is_profile_picture' => true,
+                ]);
+            }
+
+            $candidate->update($candidateData);
+
+            // Handle Aadhaar / Blue Tick Document Updates
+            $latestBluetick = $candidate->bluetick ?? $candidate->blueticks->first();
+            $hasAadharFile = $request->hasFile('aadhar_photo_front') || $request->hasFile('aadhar_photo_back');
+            $bluetickStatus = $request->input('bluetick_status', 'none');
+            $cleanAadhar = $candidateData['aadhar_number'] ?? ($latestBluetick->aadhar_number ?? null);
+
+            if ($hasAadharFile || ($bluetickStatus !== 'none') || $latestBluetick || !empty($cleanAadhar)) {
+                $frontPath = $latestBluetick->aadhar_photo_front ?? null;
+                $backPath = $latestBluetick->aadhar_photo_back ?? null;
+
+                if ($request->hasFile('aadhar_photo_front')) {
+                    if ($frontPath && Storage::disk('public')->exists($frontPath)) {
+                        Storage::disk('public')->delete($frontPath);
+                    }
+                    $frontFile = $request->file('aadhar_photo_front');
+                    $frontFilename = 'aadhar_front_' . $candidate->id . '_' . time() . '.' . $frontFile->getClientOriginalExtension();
+                    $frontPath = $frontFile->storeAs('aadhar_cards', $frontFilename, 'public');
+                }
+
+                if ($request->hasFile('aadhar_photo_back')) {
+                    if ($backPath && Storage::disk('public')->exists($backPath)) {
+                        Storage::disk('public')->delete($backPath);
+                    }
+                    $backFile = $request->file('aadhar_photo_back');
+                    $backFilename = 'aadhar_back_' . $candidate->id . '_' . time() . '.' . $backFile->getClientOriginalExtension();
+                    $backPath = $backFile->storeAs('aadhar_cards', $backFilename, 'public');
+                }
+
+                if ($request->boolean('remove_aadhar_front') && $frontPath) {
+                    if (Storage::disk('public')->exists($frontPath)) {
+                        Storage::disk('public')->delete($frontPath);
+                    }
+                    $frontPath = null;
+                }
+                if ($request->boolean('remove_aadhar_back') && $backPath) {
+                    if (Storage::disk('public')->exists($backPath)) {
+                        Storage::disk('public')->delete($backPath);
+                    }
+                    $backPath = null;
+                }
+
+                $isAccept = $bluetickStatus !== 'none'
+                    ? (int) $bluetickStatus
+                    : ($latestBluetick ? (int) $latestBluetick->is_accept : 0);
+
+                if ($latestBluetick) {
+                    $latestBluetick->update([
+                        'aadhar_number' => $cleanAadhar,
+                        'aadhar_photo_front' => $frontPath,
+                        'aadhar_photo_back' => $backPath,
+                        'is_accept' => $isAccept,
+                        'admin_notes' => $request->input('bluetick_admin_notes', $latestBluetick->admin_notes),
+                    ]);
+                } elseif ($hasAadharFile || $bluetickStatus !== 'none') {
+                    Bluetick::create([
+                        'candidate_id' => $candidate->id,
+                        'aadhar_number' => $cleanAadhar,
+                        'aadhar_photo_front' => $frontPath,
+                        'aadhar_photo_back' => $backPath,
+                        'is_accept' => $isAccept,
+                        'admin_notes' => $request->input('bluetick_admin_notes'),
+                    ]);
+                }
+            }
+        });
+
+        return redirect()
+            ->route('admin.candidates.show', $candidate->id)
+            ->with('success', "Candidate profile for {$candidate->first_name} {$candidate->last_name} has been updated successfully.");
+    }
+
+    /**
      * Toggle Candidate Active / Deactivated Status (Publicly Visible or Hidden)
      */
     public function toggleCandidateStatus(Request $request, $id)

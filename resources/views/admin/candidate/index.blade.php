@@ -201,6 +201,11 @@
                                        title="View Full Profile Details & Activity">
                                         <i class="bi bi-person-lines-fill"></i> Details
                                     </a>
+                                    <a href="{{ route('admin.candidates.edit', $candidate->id) }}" 
+                                       class="btn btn-sm btn-outline-primary rounded-2 px-2 py-1 shadow-xs" 
+                                       title="Edit Candidate Details & Aadhaar">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
                                     <button type="button" 
                                             class="btn btn-sm btn-outline-danger rounded-2 px-2 py-1 shadow-xs" 
                                             onclick="confirmDeleteCandidate({{ $candidate->id }}, '{{ addslashes($candidate->first_name . ' ' . $candidate->last_name) }}', '{{ $candidate->candidate_code ?? $candidate->profile_id }}')" 

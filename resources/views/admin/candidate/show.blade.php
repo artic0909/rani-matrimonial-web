@@ -37,6 +37,14 @@
 
         <!-- Action Controls -->
         <div class="d-flex flex-wrap align-items-center gap-2">
+            <!-- Edit Candidate Button -->
+            <a href="{{ route('admin.candidates.edit', $candidate->id) }}" 
+               class="btn-custom btn-custom-primary btn-custom-sm shadow-xs" 
+               title="Edit All Candidate Details & Aadhaar Documents">
+                <i class="bi bi-pencil-square"></i>
+                <span>Edit Candidate</span>
+            </a>
+
             <!-- Active / Deactivate Toggle Button -->
             <button type="button" 
                     id="btnToggleCandidateActive" 
