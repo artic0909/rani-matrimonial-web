@@ -248,11 +248,29 @@
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Disability</label>
-                                <input type="text" name="disability" class="form-control" value="{{ old('disability', $candidate->disability) }}" placeholder="e.g. None">
+                                @php $disVal = old('disability', $candidate->disability); @endphp
+                                <select name="disability" class="form-select">
+                                    <option value="">-- Select --</option>
+                                    @foreach(['None', 'Physical Disability', 'Other'] as $dis)
+                                        <option value="{{ $dis }}" {{ $disVal === $dis ? 'selected' : '' }}>{{ $dis }}</option>
+                                    @endforeach
+                                    @if($disVal && !in_array($disVal, ['None', 'Physical Disability', 'Other']))
+                                        <option value="{{ $disVal }}" selected>{{ $disVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Grew Up In</label>
-                                <input type="text" name="grew_up_in" class="form-control" value="{{ old('grew_up_in', $candidate->grew_up_in) }}" placeholder="e.g. India">
+                                @php $grewUpVal = old('grew_up_in', $candidate->grew_up_in); @endphp
+                                <select name="grew_up_in" class="form-select">
+                                    <option value="">-- Select Country --</option>
+                                    @foreach($countries as $c)
+                                        <option value="{{ $c->name }}" {{ $grewUpVal === $c->name ? 'selected' : '' }}>{{ $c->name }}</option>
+                                    @endforeach
+                                    @if($grewUpVal && !$countries->contains('name', $grewUpVal))
+                                        <option value="{{ $grewUpVal }}" selected>{{ $grewUpVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Currently Living In</label>
@@ -315,8 +333,13 @@
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">Community / Caste</label>
-                                <input type="text" name="community" id="inputCommunity" list="communityList" class="form-control" value="{{ old('community', $candidate->community) }}">
-                                <datalist id="communityList"></datalist>
+                                @php $commVal = old('community', $candidate->community); @endphp
+                                <select name="community" id="selectCommunity" class="form-select" data-current="{{ $commVal }}">
+                                    <option value="">-- Select Community --</option>
+                                    @if($commVal)
+                                        <option value="{{ $commVal }}" selected>{{ $commVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">Sub-Community</label>
@@ -328,17 +351,29 @@
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">Mother Tongue</label>
-                                <input type="text" name="mother_tongue" class="form-control" value="{{ old('mother_tongue', $candidate->mother_tongue) }}">
+                                @php
+                                    $mtVal = old('mother_tongue', $candidate->mother_tongue);
+                                    $motherTongues = ['Bengali', 'Hindi', 'English', 'Urdu', 'Punjabi', 'Marathi', 'Gujarati', 'Tamil', 'Telugu', 'Kannada', 'Malayalam', 'Odia', 'Assamese', 'Nepali', 'Bhojpuri', 'Maithili', 'Other'];
+                                @endphp
+                                <select name="mother_tongue" class="form-select">
+                                    <option value="">-- Select Mother Tongue --</option>
+                                    @foreach($motherTongues as $mt)
+                                        <option value="{{ $mt }}" {{ $mtVal === $mt ? 'selected' : '' }}>{{ $mt }}</option>
+                                    @endforeach
+                                    @if($mtVal && !in_array($mtVal, $motherTongues))
+                                        <option value="{{ $mtVal }}" selected>{{ $mtVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">Manglik Status</label>
                                 @php $manglikVal = old('manglik', $candidate->manglik); @endphp
                                 <select name="manglik" class="form-select">
                                     <option value="">-- Select --</option>
-                                    @foreach(['Not Manglik', 'Manglik', 'Anshik Manglik', "Don't Know"] as $m)
+                                    @foreach(["Don't Know", 'No', 'Yes', 'Not Manglik', 'Manglik', 'Anshik Manglik'] as $m)
                                         <option value="{{ $m }}" {{ $manglikVal === $m ? 'selected' : '' }}>{{ $m }}</option>
                                     @endforeach
-                                    @if($manglikVal && !in_array($manglikVal, ['Not Manglik', 'Manglik', 'Anshik Manglik', "Don't Know"]))
+                                    @if($manglikVal && !in_array($manglikVal, ["Don't Know", 'No', 'Yes', 'Not Manglik', 'Manglik', 'Anshik Manglik']))
                                         <option value="{{ $manglikVal }}" selected>{{ $manglikVal }}</option>
                                     @endif
                                 </select>
@@ -369,22 +404,36 @@
                         <div class="row g-3">
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">Country</label>
-                                <input type="text" name="country" id="inputCountry" list="countryList" class="form-control" value="{{ old('country', $candidate->country) }}">
-                                <datalist id="countryList">
+                                @php $countryVal = old('country', $candidate->country); @endphp
+                                <select name="country" id="selectCountry" class="form-select" data-current="{{ $countryVal }}">
+                                    <option value="">-- Select Country --</option>
                                     @foreach($countries as $c)
-                                        <option value="{{ $c->name }}">
+                                        <option value="{{ $c->name }}" {{ $countryVal === $c->name ? 'selected' : '' }}>{{ $c->name }}</option>
                                     @endforeach
-                                </datalist>
+                                    @if($countryVal && !$countries->contains('name', $countryVal))
+                                        <option value="{{ $countryVal }}" selected>{{ $countryVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">State</label>
-                                <input type="text" name="state" id="inputState" list="stateList" class="form-control" value="{{ old('state', $candidate->state) }}">
-                                <datalist id="stateList"></datalist>
+                                @php $stateVal = old('state', $candidate->state); @endphp
+                                <select name="state" id="selectState" class="form-select" data-current="{{ $stateVal }}">
+                                    <option value="">-- Select State --</option>
+                                    @if($stateVal)
+                                        <option value="{{ $stateVal }}" selected>{{ $stateVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">City / District</label>
-                                <input type="text" name="city" id="inputCity" list="cityList" class="form-control" value="{{ old('city', $candidate->city) }}">
-                                <datalist id="cityList"></datalist>
+                                @php $cityVal = old('city', $candidate->city); @endphp
+                                <select name="city" id="selectCity" class="form-select" data-current="{{ $cityVal }}">
+                                    <option value="">-- Select City --</option>
+                                    @if($cityVal)
+                                        <option value="{{ $cityVal }}" selected>{{ $cityVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">Police Station</label>
@@ -400,7 +449,16 @@
                             </div>
                             <div class="col-12 col-sm-4">
                                 <label class="form-label small fw-semibold">Residency Status</label>
-                                <input type="text" name="residency_status" class="form-control" value="{{ old('residency_status', $candidate->residency_status) }}" placeholder="e.g. Citizen">
+                                @php $resVal = old('residency_status', $candidate->residency_status); @endphp
+                                <select name="residency_status" class="form-select">
+                                    <option value="">-- Select --</option>
+                                    @foreach(['Citizen', 'Permanent Resident', 'Work Permit', 'Student Visa'] as $resOpt)
+                                        <option value="{{ $resOpt }}" {{ $resVal === $resOpt ? 'selected' : '' }}>{{ $resOpt }}</option>
+                                    @endforeach
+                                    @if($resVal && !in_array($resVal, ['Citizen', 'Permanent Resident', 'Work Permit', 'Student Visa']))
+                                        <option value="{{ $resVal }}" selected>{{ $resVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12">
                                 <label class="form-label small fw-semibold">Full Address</label>
@@ -424,12 +482,16 @@
                         <div class="row g-3">
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">Highest Qualification</label>
-                                <input type="text" name="highest_qualification" list="qualificationList" class="form-control" value="{{ old('highest_qualification', $candidate->highest_qualification) }}">
-                                <datalist id="qualificationList">
+                                @php $qualVal = old('highest_qualification', $candidate->highest_qualification); @endphp
+                                <select name="highest_qualification" class="form-select">
+                                    <option value="">-- Select Qualification --</option>
                                     @foreach($qualifications as $q)
-                                        <option value="{{ $q->name }}">
+                                        <option value="{{ $q->name }}" {{ $qualVal === $q->name ? 'selected' : '' }}>{{ $q->name }}</option>
                                     @endforeach
-                                </datalist>
+                                    @if($qualVal && !$qualifications->contains('name', $qualVal))
+                                        <option value="{{ $qualVal }}" selected>{{ $qualVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">College / University Name</label>
@@ -470,16 +532,29 @@
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">Income Type</label>
-                                <input type="text" name="income_type" class="form-control" value="{{ old('income_type', $candidate->income_type) }}" placeholder="e.g. Yearly / Monthly">
+                                @php $incTypeVal = old('income_type', $candidate->income_type); @endphp
+                                <select name="income_type" class="form-select">
+                                    <option value="">-- Select --</option>
+                                    @foreach(['Yearly', 'Monthly'] as $it)
+                                        <option value="{{ $it }}" {{ $incTypeVal === $it ? 'selected' : '' }}>{{ $it }}</option>
+                                    @endforeach
+                                    @if($incTypeVal && !in_array($incTypeVal, ['Yearly', 'Monthly']))
+                                        <option value="{{ $incTypeVal }}" selected>{{ $incTypeVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label class="form-label small fw-semibold">Annual Income</label>
-                                <input type="text" name="annual_income" list="incomeList" class="form-control" value="{{ old('annual_income', $candidate->annual_income) }}">
-                                <datalist id="incomeList">
+                                @php $incVal = old('annual_income', $candidate->annual_income); @endphp
+                                <select name="annual_income" class="form-select">
+                                    <option value="">-- Select Annual Income --</option>
                                     @foreach($incomes as $inc)
-                                        <option value="{{ $inc->name }}">
+                                        <option value="{{ $inc->name }}" {{ $incVal === $inc->name ? 'selected' : '' }}>{{ $inc->name }}</option>
                                     @endforeach
-                                </datalist>
+                                    @if($incVal && !$incomes->contains('name', $incVal))
+                                        <option value="{{ $incVal }}" selected>{{ $incVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -510,10 +585,10 @@
                                 @php $ftVal = old('family_type', $candidate->family_type); @endphp
                                 <select name="family_type" class="form-select">
                                     <option value="">-- Select --</option>
-                                    @foreach(['Nuclear', 'Joint', 'Others'] as $ft)
+                                    @foreach(['Joint Family', 'Nuclear Family', 'Nuclear', 'Joint', 'Other', 'Others'] as $ft)
                                         <option value="{{ $ft }}" {{ $ftVal === $ft ? 'selected' : '' }}>{{ $ft }}</option>
                                     @endforeach
-                                    @if($ftVal && !in_array($ftVal, ['Nuclear', 'Joint', 'Others']))
+                                    @if($ftVal && !in_array($ftVal, ['Joint Family', 'Nuclear Family', 'Nuclear', 'Joint', 'Other', 'Others']))
                                         <option value="{{ $ftVal }}" selected>{{ $ftVal }}</option>
                                     @endif
                                 </select>
@@ -569,63 +644,188 @@
                             </div>
                             <div class="col-6 col-sm-3 col-md-2">
                                 <label class="form-label small fw-semibold">Min Height</label>
-                                <input type="text" name="pref_height_min" class="form-control" value="{{ old('pref_height_min', $candidate->pref_height_min) }}" placeholder="e.g. 5'0&quot;">
+                                @php $pHMin = old('pref_height_min', $candidate->pref_height_min); @endphp
+                                <select name="pref_height_min" class="form-select">
+                                    <option value="">-- Any --</option>
+                                    @foreach($heights as $h)
+                                        <option value="{{ $h->name }}" {{ $pHMin === $h->name ? 'selected' : '' }}>{{ $h->name }}</option>
+                                    @endforeach
+                                    @if($pHMin && !$heights->contains('name', $pHMin))
+                                        <option value="{{ $pHMin }}" selected>{{ $pHMin }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-6 col-sm-3 col-md-2">
                                 <label class="form-label small fw-semibold">Max Height</label>
-                                <input type="text" name="pref_height_max" class="form-control" value="{{ old('pref_height_max', $candidate->pref_height_max) }}" placeholder="e.g. 6'0&quot;">
+                                @php $pHMax = old('pref_height_max', $candidate->pref_height_max); @endphp
+                                <select name="pref_height_max" class="form-select">
+                                    <option value="">-- Any --</option>
+                                    @foreach($heights as $h)
+                                        <option value="{{ $h->name }}" {{ $pHMax === $h->name ? 'selected' : '' }}>{{ $h->name }}</option>
+                                    @endforeach
+                                    @if($pHMax && !$heights->contains('name', $pHMax))
+                                        <option value="{{ $pHMax }}" selected>{{ $pHMax }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-4">
                                 <label class="form-label small fw-semibold">Preferred Marital Status</label>
-                                <input type="text" name="pref_marital_status" class="form-control" value="{{ old('pref_marital_status', $candidate->pref_marital_status) }}">
+                                @php $pMs = old('pref_marital_status', $candidate->pref_marital_status); @endphp
+                                <select name="pref_marital_status" class="form-select">
+                                    <option value="">-- Any --</option>
+                                    <option value="Any" {{ $pMs === 'Any' ? 'selected' : '' }}>Any</option>
+                                    @foreach($maritalStatuses as $ms)
+                                        <option value="{{ $ms->name }}" {{ $pMs === $ms->name ? 'selected' : '' }}>{{ $ms->name }}</option>
+                                    @endforeach
+                                    @if($pMs && $pMs !== 'Any' && !$maritalStatuses->contains('name', $pMs))
+                                        <option value="{{ $pMs }}" selected>{{ $pMs }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred Religion</label>
-                                <input type="text" name="pref_religion" class="form-control" value="{{ old('pref_religion', $candidate->pref_religion) }}">
+                                @php $pRel = old('pref_religion', $candidate->pref_religion); @endphp
+                                <select name="pref_religion" id="selectPrefReligion" class="form-select">
+                                    <option value="">-- Any --</option>
+                                    <option value="Any" {{ $pRel === 'Any' ? 'selected' : '' }}>Any</option>
+                                    @foreach($religions as $rel)
+                                        <option value="{{ $rel->name }}" {{ $pRel === $rel->name ? 'selected' : '' }}>{{ $rel->name }}</option>
+                                    @endforeach
+                                    @if($pRel && $pRel !== 'Any' && !$religions->contains('name', $pRel))
+                                        <option value="{{ $pRel }}" selected>{{ $pRel }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred Community</label>
-                                <input type="text" name="pref_community" class="form-control" value="{{ old('pref_community', $candidate->pref_community) }}">
+                                @php $pComm = old('pref_community', $candidate->pref_community); @endphp
+                                <select name="pref_community" id="selectPrefCommunity" class="form-select" data-current="{{ $pComm }}">
+                                    <option value="">-- Any --</option>
+                                    @if($pComm)
+                                        <option value="{{ $pComm }}" selected>{{ $pComm }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred Mother Tongue</label>
-                                <input type="text" name="pref_mother_tongue" class="form-control" value="{{ old('pref_mother_tongue', $candidate->pref_mother_tongue) }}">
+                                @php $pMt = old('pref_mother_tongue', $candidate->pref_mother_tongue); @endphp
+                                <select name="pref_mother_tongue" class="form-select">
+                                    <option value="">-- Any --</option>
+                                    <option value="Any" {{ $pMt === 'Any' ? 'selected' : '' }}>Any</option>
+                                    @foreach(['Bengali', 'Hindi', 'English', 'Urdu', 'Punjabi', 'Marathi', 'Gujarati', 'Tamil', 'Telugu', 'Kannada', 'Malayalam', 'Odia', 'Assamese', 'Nepali', 'Bhojpuri', 'Maithili', 'Other'] as $mt)
+                                        <option value="{{ $mt }}" {{ $pMt === $mt ? 'selected' : '' }}>{{ $mt }}</option>
+                                    @endforeach
+                                    @if($pMt && $pMt !== 'Any' && !in_array($pMt, ['Bengali', 'Hindi', 'English', 'Urdu', 'Punjabi', 'Marathi', 'Gujarati', 'Tamil', 'Telugu', 'Kannada', 'Malayalam', 'Odia', 'Assamese', 'Nepali', 'Bhojpuri', 'Maithili', 'Other']))
+                                        <option value="{{ $pMt }}" selected>{{ $pMt }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred Country</label>
-                                <input type="text" name="pref_country" class="form-control" value="{{ old('pref_country', $candidate->pref_country) }}">
+                                @php $pCountry = old('pref_country', $candidate->pref_country); @endphp
+                                <select name="pref_country" id="selectPrefCountry" class="form-select" data-current="{{ $pCountry }}">
+                                    <option value="">-- Any --</option>
+                                    <option value="Any" {{ $pCountry === 'Any' ? 'selected' : '' }}>Any</option>
+                                    @foreach($countries as $c)
+                                        <option value="{{ $c->name }}" {{ $pCountry === $c->name ? 'selected' : '' }}>{{ $c->name }}</option>
+                                    @endforeach
+                                    @if($pCountry && $pCountry !== 'Any' && !$countries->contains('name', $pCountry))
+                                        <option value="{{ $pCountry }}" selected>{{ $pCountry }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred State</label>
-                                <input type="text" name="pref_state" class="form-control" value="{{ old('pref_state', $candidate->pref_state) }}">
+                                @php $pState = old('pref_state', $candidate->pref_state); @endphp
+                                <select name="pref_state" id="selectPrefState" class="form-select" data-current="{{ $pState }}">
+                                    <option value="">-- Any --</option>
+                                    @if($pState)
+                                        <option value="{{ $pState }}" selected>{{ $pState }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred City</label>
-                                <input type="text" name="pref_city" class="form-control" value="{{ old('pref_city', $candidate->pref_city) }}">
+                                @php $pCity = old('pref_city', $candidate->pref_city); @endphp
+                                <select name="pref_city" id="selectPrefCity" class="form-select" data-current="{{ $pCity }}">
+                                    <option value="">-- Any --</option>
+                                    @if($pCity)
+                                        <option value="{{ $pCity }}" selected>{{ $pCity }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred Education</label>
-                                <input type="text" name="pref_education" class="form-control" value="{{ old('pref_education', $candidate->pref_education) }}">
+                                @php $pEdu = old('pref_education', $candidate->pref_education); @endphp
+                                <select name="pref_education" class="form-select">
+                                    <option value="">-- Any --</option>
+                                    <option value="Any" {{ $pEdu === 'Any' ? 'selected' : '' }}>Any</option>
+                                    @foreach($qualifications as $q)
+                                        <option value="{{ $q->name }}" {{ $pEdu === $q->name ? 'selected' : '' }}>{{ $q->name }}</option>
+                                    @endforeach
+                                    @if($pEdu && $pEdu !== 'Any' && !$qualifications->contains('name', $pEdu))
+                                        <option value="{{ $pEdu }}" selected>{{ $pEdu }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred Working With</label>
-                                <input type="text" name="pref_working_with" class="form-control" value="{{ old('pref_working_with', $candidate->pref_working_with) }}">
+                                @php $pWw = old('pref_working_with', $candidate->pref_working_with); @endphp
+                                <select name="pref_working_with" class="form-select">
+                                    <option value="">-- Any --</option>
+                                    <option value="Any" {{ $pWw === 'Any' ? 'selected' : '' }}>Any</option>
+                                    @foreach($workingWiths as $ww)
+                                        <option value="{{ $ww->name }}" {{ $pWw === $ww->name ? 'selected' : '' }}>{{ $ww->name }}</option>
+                                    @endforeach
+                                    @if($pWw && $pWw !== 'Any' && !$workingWiths->contains('name', $pWw))
+                                        <option value="{{ $pWw }}" selected>{{ $pWw }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred Profession</label>
-                                <input type="text" name="pref_profession" class="form-control" value="{{ old('pref_profession', $candidate->pref_profession) }}">
+                                <input type="text" name="pref_profession" class="form-control" value="{{ old('pref_profession', $candidate->pref_profession) }}" placeholder="Any / Specific">
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred Annual Income</label>
-                                <input type="text" name="pref_annual_income" class="form-control" value="{{ old('pref_annual_income', $candidate->pref_annual_income) }}">
+                                @php $pInc = old('pref_annual_income', $candidate->pref_annual_income); @endphp
+                                <select name="pref_annual_income" class="form-select">
+                                    <option value="">-- Any --</option>
+                                    <option value="Any" {{ $pInc === 'Any' ? 'selected' : '' }}>Any</option>
+                                    @foreach($incomes as $inc)
+                                        <option value="{{ $inc->name }}" {{ $pInc === $inc->name ? 'selected' : '' }}>{{ $inc->name }}</option>
+                                    @endforeach
+                                    @if($pInc && $pInc !== 'Any' && !$incomes->contains('name', $pInc))
+                                        <option value="{{ $pInc }}" selected>{{ $pInc }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Preferred Diet</label>
-                                <input type="text" name="pref_diet" class="form-control" value="{{ old('pref_diet', $candidate->pref_diet) }}">
+                                @php $pDiet = old('pref_diet', $candidate->pref_diet); @endphp
+                                <select name="pref_diet" class="form-select">
+                                    <option value="">-- Any --</option>
+                                    <option value="Any" {{ $pDiet === 'Any' ? 'selected' : '' }}>Any</option>
+                                    @foreach($diets as $d)
+                                        <option value="{{ $d->name }}" {{ $pDiet === $d->name ? 'selected' : '' }}>{{ $d->name }}</option>
+                                    @endforeach
+                                    @if($pDiet && $pDiet !== 'Any' && !$diets->contains('name', $pDiet))
+                                        <option value="{{ $pDiet }}" selected>{{ $pDiet }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-sm-6 col-md-3">
                                 <label class="form-label small fw-semibold">Profile Managed By</label>
-                                <input type="text" name="pref_profile_managed_by" class="form-control" value="{{ old('pref_profile_managed_by', $candidate->pref_profile_managed_by) }}">
+                                @php $pMgr = old('pref_profile_managed_by', $candidate->pref_profile_managed_by); @endphp
+                                <select name="pref_profile_managed_by" class="form-select">
+                                    <option value="">-- Any --</option>
+                                    @foreach(['Any', 'Self', 'Parents', 'Sibling', 'Relative / Friend'] as $mgr)
+                                        <option value="{{ $mgr }}" {{ $pMgr === $mgr ? 'selected' : '' }}>{{ $mgr }}</option>
+                                    @endforeach
+                                    @if($pMgr && !in_array($pMgr, ['Any', 'Self', 'Parents', 'Sibling', 'Relative / Friend']))
+                                        <option value="{{ $pMgr }}" selected>{{ $pMgr }}</option>
+                                    @endif
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -760,7 +960,20 @@
                         <div class="row g-3">
                             <div class="col-12 col-md-4">
                                 <label class="form-label small fw-semibold">Contact Display Option</label>
-                                <input type="text" name="contact_display_option" class="form-control" value="{{ old('contact_display_option', $candidate->contact_display_option) }}">
+                                @php $cdoVal = old('contact_display_option', $candidate->contact_display_option); @endphp
+                                <select name="contact_display_option" class="form-select">
+                                    <option value="">-- Default --</option>
+                                    @foreach([
+                                        'Visible to all Premium Members',
+                                        'Visible only after I accept connection',
+                                        'Hide my contact details from all'
+                                    ] as $cdo)
+                                        <option value="{{ $cdo }}" {{ $cdoVal === $cdo ? 'selected' : '' }}>{{ $cdo }}</option>
+                                    @endforeach
+                                    @if($cdoVal && !in_array($cdoVal, ['Visible to all Premium Members', 'Visible only after I accept connection', 'Hide my contact details from all']))
+                                        <option value="{{ $cdoVal }}" selected>{{ $cdoVal }}</option>
+                                    @endif
+                                </select>
                             </div>
                             <div class="col-12 col-md-4">
                                 <label class="form-label small fw-semibold">Profile Photo Privacy</label>
@@ -869,48 +1082,121 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 3. Dynamic Datalist Population for Religion -> Community & Country -> State -> City
+    // 3. Dynamic Cascading Dropdowns (Religion -> Community & Country -> State -> City)
     const religionMap = @json($religions->mapWithKeys(fn($r) => [$r->name => $r->communities->pluck('name')->values()]));
     const countryData = @json($countries->mapWithKeys(fn($c) => [$c->name => $c->states->mapWithKeys(fn($s) => [$s->name => $s->cities->pluck('name')->values()])]));
 
-    const selectReligion = document.getElementById('selectReligion');
-    const communityList = document.getElementById('communityList');
+    function populateSelect(selectEl, options, selectedVal, placeholder, includeAny = false) {
+        if (!selectEl) return;
+        selectEl.innerHTML = '';
 
-    function populateCommunities(relName) {
-        if (!communityList) return;
-        const list = religionMap[relName] || [];
-        communityList.innerHTML = list.map(name => `<option value="${name.replace(/"/g, '&quot;')}">`).join('');
-    }
-    if (selectReligion) {
-        populateCommunities(selectReligion.value);
-        selectReligion.addEventListener('change', () => populateCommunities(selectReligion.value));
-    }
+        const phOpt = document.createElement('option');
+        phOpt.value = '';
+        phOpt.textContent = placeholder;
+        selectEl.appendChild(phOpt);
 
-    const inputCountry = document.getElementById('inputCountry');
-    const inputState = document.getElementById('inputState');
-    const stateList = document.getElementById('stateList');
-    const cityList = document.getElementById('cityList');
+        if (includeAny) {
+            const anyOpt = document.createElement('option');
+            anyOpt.value = 'Any';
+            anyOpt.textContent = 'Any';
+            selectEl.appendChild(anyOpt);
+        }
 
-    function populateStates(countryName) {
-        if (!stateList) return;
-        const states = countryData[countryName] ? Object.keys(countryData[countryName]) : [];
-        stateList.innerHTML = states.map(name => `<option value="${name.replace(/"/g, '&quot;')}">`).join('');
-    }
-    function populateCities(countryName, stateName) {
-        if (!cityList) return;
-        const cities = (countryData[countryName] && countryData[countryName][stateName]) ? countryData[countryName][stateName] : [];
-        cityList.innerHTML = cities.map(name => `<option value="${name.replace(/"/g, '&quot;')}">`).join('');
-    }
-
-    if (inputCountry && inputState) {
-        populateStates(inputCountry.value);
-        populateCities(inputCountry.value, inputState.value);
-        inputCountry.addEventListener('input', () => {
-            populateStates(inputCountry.value);
-            populateCities(inputCountry.value, inputState.value);
+        const cleanList = Array.isArray(options) ? options : [];
+        cleanList.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item;
+            opt.textContent = item;
+            selectEl.appendChild(opt);
         });
-        inputState.addEventListener('input', () => {
-            populateCities(inputCountry.value, inputState.value);
+
+        if (selectedVal && selectedVal !== '' && !(includeAny && selectedVal === 'Any') && !cleanList.includes(selectedVal)) {
+            const extraOpt = document.createElement('option');
+            extraOpt.value = selectedVal;
+            extraOpt.textContent = selectedVal;
+            selectEl.appendChild(extraOpt);
+        }
+
+        selectEl.value = selectedVal || '';
+    }
+
+    // Candidate Religion -> Community
+    const selectReligion = document.getElementById('selectReligion');
+    const selectCommunity = document.getElementById('selectCommunity');
+    if (selectReligion && selectCommunity) {
+        const initialComm = selectCommunity.getAttribute('data-current') || '';
+        populateSelect(selectCommunity, religionMap[selectReligion.value] || [], initialComm, '-- Select Community --');
+
+        selectReligion.addEventListener('change', () => {
+            populateSelect(selectCommunity, religionMap[selectReligion.value] || [], '', '-- Select Community --');
+        });
+    }
+
+    // Candidate Country -> State -> City
+    const selectCountry = document.getElementById('selectCountry');
+    const selectState = document.getElementById('selectState');
+    const selectCity = document.getElementById('selectCity');
+    if (selectCountry && selectState && selectCity) {
+        const initState = selectState.getAttribute('data-current') || '';
+        const initCity = selectCity.getAttribute('data-current') || '';
+
+        const initStates = countryData[selectCountry.value] ? Object.keys(countryData[selectCountry.value]) : [];
+        populateSelect(selectState, initStates, initState, '-- Select State --');
+
+        const initCities = (countryData[selectCountry.value] && countryData[selectCountry.value][selectState.value])
+            ? countryData[selectCountry.value][selectState.value] : [];
+        populateSelect(selectCity, initCities, initCity, '-- Select City --');
+
+        selectCountry.addEventListener('change', () => {
+            const states = countryData[selectCountry.value] ? Object.keys(countryData[selectCountry.value]) : [];
+            populateSelect(selectState, states, '', '-- Select State --');
+            populateSelect(selectCity, [], '', '-- Select City --');
+        });
+
+        selectState.addEventListener('change', () => {
+            const cities = (countryData[selectCountry.value] && countryData[selectCountry.value][selectState.value])
+                ? countryData[selectCountry.value][selectState.value] : [];
+            populateSelect(selectCity, cities, '', '-- Select City --');
+        });
+    }
+
+    // Partner Preferences: Religion -> Community
+    const selectPrefReligion = document.getElementById('selectPrefReligion');
+    const selectPrefCommunity = document.getElementById('selectPrefCommunity');
+    if (selectPrefReligion && selectPrefCommunity) {
+        const initPrefComm = selectPrefCommunity.getAttribute('data-current') || '';
+        populateSelect(selectPrefCommunity, religionMap[selectPrefReligion.value] || [], initPrefComm, '-- Any --', true);
+
+        selectPrefReligion.addEventListener('change', () => {
+            populateSelect(selectPrefCommunity, religionMap[selectPrefReligion.value] || [], '', '-- Any --', true);
+        });
+    }
+
+    // Partner Preferences: Country -> State -> City
+    const selectPrefCountry = document.getElementById('selectPrefCountry');
+    const selectPrefState = document.getElementById('selectPrefState');
+    const selectPrefCity = document.getElementById('selectPrefCity');
+    if (selectPrefCountry && selectPrefState && selectPrefCity) {
+        const initPrefState = selectPrefState.getAttribute('data-current') || '';
+        const initPrefCity = selectPrefCity.getAttribute('data-current') || '';
+
+        const prefStates = countryData[selectPrefCountry.value] ? Object.keys(countryData[selectPrefCountry.value]) : [];
+        populateSelect(selectPrefState, prefStates, initPrefState, '-- Any --', true);
+
+        const prefCities = (countryData[selectPrefCountry.value] && countryData[selectPrefCountry.value][selectPrefState.value])
+            ? countryData[selectPrefCountry.value][selectPrefState.value] : [];
+        populateSelect(selectPrefCity, prefCities, initPrefCity, '-- Any --', true);
+
+        selectPrefCountry.addEventListener('change', () => {
+            const states = countryData[selectPrefCountry.value] ? Object.keys(countryData[selectPrefCountry.value]) : [];
+            populateSelect(selectPrefState, states, '', '-- Any --', true);
+            populateSelect(selectPrefCity, [], '', '-- Any --', true);
+        });
+
+        selectPrefState.addEventListener('change', () => {
+            const cities = (countryData[selectPrefCountry.value] && countryData[selectPrefCountry.value][selectPrefState.value])
+                ? countryData[selectPrefCountry.value][selectPrefState.value] : [];
+            populateSelect(selectPrefCity, cities, '', '-- Any --', true);
         });
     }
 });
