@@ -905,33 +905,37 @@ class AdminController extends Controller
                     if (Storage::disk('public')->exists($frontPath)) {
                         Storage::disk('public')->delete($frontPath);
                     }
-                    $frontPath = null;
+                    $frontPath = '';
                 }
                 if ($request->boolean('remove_aadhar_back') && $backPath) {
                     if (Storage::disk('public')->exists($backPath)) {
                         Storage::disk('public')->delete($backPath);
                     }
-                    $backPath = null;
+                    $backPath = '';
                 }
 
                 $isAccept = $bluetickStatus !== 'none'
                     ? (int) $bluetickStatus
                     : ($latestBluetick ? (int) $latestBluetick->is_accept : 0);
 
+                $safeAadhar = (string) ($cleanAadhar ?? '');
+                $safeFrontPath = (string) ($frontPath ?? '');
+                $safeBackPath = (string) ($backPath ?? '');
+
                 if ($latestBluetick) {
                     $latestBluetick->update([
-                        'aadhar_number' => $cleanAadhar,
-                        'aadhar_photo_front' => $frontPath,
-                        'aadhar_photo_back' => $backPath,
+                        'aadhar_number' => $safeAadhar,
+                        'aadhar_photo_front' => $safeFrontPath,
+                        'aadhar_photo_back' => $safeBackPath,
                         'is_accept' => $isAccept,
                         'admin_notes' => $request->input('bluetick_admin_notes', $latestBluetick->admin_notes),
                     ]);
                 } elseif ($hasAadharFile || $bluetickStatus !== 'none') {
                     Bluetick::create([
                         'candidate_id' => $candidate->id,
-                        'aadhar_number' => $cleanAadhar,
-                        'aadhar_photo_front' => $frontPath,
-                        'aadhar_photo_back' => $backPath,
+                        'aadhar_number' => $safeAadhar,
+                        'aadhar_photo_front' => $safeFrontPath,
+                        'aadhar_photo_back' => $safeBackPath,
                         'is_accept' => $isAccept,
                         'admin_notes' => $request->input('bluetick_admin_notes'),
                     ]);
