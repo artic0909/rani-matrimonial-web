@@ -2177,12 +2177,9 @@ class AuthController extends Controller
             ]);
         }
 
-        // Immediately deactivate candidate profile so it disappears from public matchmaking search
-        $candidate->update(['is_active' => false]);
-
         return response()->json([
             'success' => true,
-            'message' => 'Your account deletion request has been submitted successfully and is under review. Your profile has been deactivated and hidden from public searches.',
+            'message' => 'Your account deletion request has been submitted successfully and is under review by our team.',
             'request' => $deleteReq,
         ]);
     }
