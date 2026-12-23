@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Storage;
 
 class HelpSupportController extends Controller
 {
-    const ADMIN_EMAIL = 'sumatra.sales2424@gmail.com';
+    const ADMIN_EMAIL = 'admin.ranimatrimonial@gmail.com';
 
     /**
      * Return Help Center FAQs and contact information

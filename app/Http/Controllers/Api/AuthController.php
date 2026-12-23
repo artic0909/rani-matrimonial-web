@@ -899,7 +899,7 @@ class AuthController extends Controller
 
         // New Candidate Registration Email to Admin
         try {
-            $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'sumatra.sales2424@gmail.com') ?: 'sumatra.sales2424@gmail.com';
+            $adminEmail = env('ADMIN_NOTIFICATION_EMAIL', 'admin.ranimatrimonial@gmail.com') ?: 'admin.ranimatrimonial@gmail.com';
             Mail::to($adminEmail)->send(new NewCandidateRegistrationAdminMail($candidate, $groundPartner));
         } catch (\Exception $e) {
             Log::error('Admin Registration Email Notification Error (API): ' . $e->getMessage());

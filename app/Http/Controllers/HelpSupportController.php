@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Storage;
 
 class HelpSupportController extends Controller
 {
-    const ADMIN_EMAIL = 'sumatra.sales2424@gmail.com';
+    const ADMIN_EMAIL = 'admin.ranimatrimonial@gmail.com';
 
     /**
      * Display the Help & Contact Us Center (Public)
@@ -68,7 +68,7 @@ class HelpSupportController extends Controller
             Log::error("Failed to send user help confirmation email: " . $e->getMessage());
         }
 
-        // 2. Send notification email to Admin (sumatra.sales2424@gmail.com)
+        // 2. Send notification email to Admin (admin.ranimatrimonial@gmail.com)
         try {
             Mail::to(self::ADMIN_EMAIL)->send(new AdminNewHelpNotification($help));
         } catch (\Exception $e) {
@@ -161,7 +161,7 @@ class HelpSupportController extends Controller
             }
         }
 
-        // 2. Send ticket alert to Admin (sumatra.sales2424@gmail.com)
+        // 2. Send ticket alert to Admin (admin.ranimatrimonial@gmail.com)
         try {
             Mail::to(self::ADMIN_EMAIL)->send(new AdminNewTicketNotification($ticket, $candidate));
         } catch (\Exception $e) {

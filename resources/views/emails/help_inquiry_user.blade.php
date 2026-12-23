@@ -74,7 +74,7 @@
                 </div>
 
                 <p style="font-size: 13px; color: #666; margin-top: 20px; line-height: 1.5;">
-                    If your inquiry is urgent, you can also reach us directly at <strong style="color: #750000;">sumatra.sales2424@gmail.com</strong>.
+                    If your inquiry is urgent, you can also reach us directly at <strong style="color: #750000;">admin.ranimatrimonial@gmail.com</strong>.
                 </p>
             </div>
             <div class="footer">

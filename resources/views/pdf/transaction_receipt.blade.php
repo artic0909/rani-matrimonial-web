@@ -354,7 +354,7 @@
                         <strong>CIN:</strong> U51909WB2020PTC237800 &nbsp;|&nbsp; <strong>GSTIN:</strong> 19ABDCS8853N1ZG
                     </div>
                     <div class="company-meta-line">
-                        <strong>Phone:</strong> +91 6292237202 &nbsp;|&nbsp; <strong>Email:</strong> sumatra.sales2424@gmail.com
+                        <strong>Phone:</strong> +91 6292237202 &nbsp;|&nbsp; <strong>Email:</strong> admin.ranimatrimonial@gmail.com
                     </div>
                     <div class="company-meta-line" style="color: #8A6D3B; margin-top: 2pt;">
                         <strong>Portal:</strong> www.ranimatrimonial.com

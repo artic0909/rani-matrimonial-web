@@ -86,7 +86,7 @@
             </div>
             <div class="footer">
                 <p style="margin: 0 0 6px 0; font-weight: 600;">Automated Admin Alert • Rani Matrimonial</p>
-                <p style="margin: 0; font-size: 11px; opacity: 0.85;">Recipient: sumatra.sales2424@gmail.com</p>
+                <p style="margin: 0; font-size: 11px; opacity: 0.85;">Recipient: admin.ranimatrimonial@gmail.com</p>
             </div>
         </div>
     </div>

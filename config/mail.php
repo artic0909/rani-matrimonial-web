@@ -116,6 +116,6 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Rani Matrimonial'),
     ],
 
-    'admin_address' => env('ADMIN_NOTIFICATION_EMAIL', 'sumatra.sales2424@gmail.com'),
+    'admin_address' => env('ADMIN_NOTIFICATION_EMAIL', 'admin.ranimatrimonial@gmail.com'),
 
 ];
